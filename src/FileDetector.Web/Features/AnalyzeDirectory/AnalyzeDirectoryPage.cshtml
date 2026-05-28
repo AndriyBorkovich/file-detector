@@ -1,0 +1,217 @@
+@page "/"
+@model FileDetector.Web.Features.AnalyzeDirectory.AnalyzeDirectoryPageModel
+@{
+    ViewData["Title"] = "Directory Change Detector";
+}
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Manual snapshot comparison</p>
+        <h1>Directory Change Detector</h1>
+        <p class="hero-subtitle">Enter a local path, run an analysis, and compare changes against the previous snapshot.</p>
+    </div>
+    <div class="hero-card">
+        <h2>Quick Rules</h2>
+        <ul>
+            <li>Max 100 files per scan</li>
+            <li>Max 50 MB per file</li>
+            <li>Content hash (SHA-256) for changes</li>
+            <li>No background monitoring</li>
+        </ul>
+    </div>
+</section>
+
+<section class="panel">
+    <form method="post" class="row g-3 align-items-end">
+        <div class="col-12 col-lg-9">
+            <label class="form-label" asp-for="RootPath">Directory path</label>
+            <input class="form-control" asp-for="RootPath" placeholder="e.g. C:\Projects\MyApp or /home/me/projects" />
+            <span class="text-danger" asp-validation-for="RootPath"></span>
+            <div class="hint">Examples: <code>C:\Users\me\Documents</code> · <code>/home/me/projects</code> · <code>/Users/me/projects</code></div>
+        </div>
+        <div class="col-12 col-lg-3">
+            <button type="submit" class="btn btn-primary w-100">Analyze</button>
+        </div>
+    </form>
+</section>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <section class="panel panel-warning">
+        <h3>Validation issues</h3>
+        <div asp-validation-summary="All" class="text-danger"></div>
+    </section>
+}
+
+@if (Model.Result is not null)
+{
+    <section class="panel">
+        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+            <div>
+                <h2>Analysis Result</h2>
+                <p class="muted">Root: <strong>@(Model.Result.NormalizedRootPath ?? Model.RootPath)</strong></p>
+                @if (Model.Result.IsInitialSnapshot)
+                {
+                    <p class="status-chip status-chip-info">Initial snapshot created</p>
+                }
+                else if (!Model.Result.HasChanges)
+                {
+                    <p class="status-chip status-chip-success">No changes detected</p>
+                }
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span>New files</span>
+                    <strong>@Model.Result.NewFiles.Count</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Changed files</span>
+                    <strong>@Model.Result.ChangedFiles.Count</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Deleted files</span>
+                    <strong>@Model.Result.DeletedFiles.Count</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Deleted directories</span>
+                    <strong>@Model.Result.DeletedDirectories.Count</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    if (Model.Result.Warnings.Count > 0)
+    {
+        <section class="panel panel-warning">
+            <h3>Warnings</h3>
+            <ul>
+                @foreach (var warning in Model.Result.Warnings)
+                {
+                    <li>@warning</li>
+                }
+            </ul>
+        </section>
+    }
+
+    if (Model.Result.IsInitialSnapshot)
+    {
+        <section class="panel">
+            <h3>Tracked files</h3>
+            @if (Model.Result.TrackedFiles.Count == 0)
+            {
+                <p class="muted">No files were found to track.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                        <tr>
+                            <th>Relative path</th>
+                            <th>Version</th>
+                            <th>Size</th>
+                            <th>Hash</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var file in Model.Result.TrackedFiles)
+                        {
+                            <tr>
+                                <td>@file.RelativePath</td>
+                                <td>@file.Version</td>
+                                <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                                <td><code>@file.HashPrefix</code></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    }
+    else
+    {
+        <section class="panel">
+            <h3>Changes</h3>
+            @if (!Model.Result.HasChanges)
+            {
+                <p class="muted">No changes detected since the last snapshot.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                        <tr>
+                            <th>Relative path</th>
+                            <th>Status</th>
+                            <th>Version</th>
+                            <th>Size</th>
+                            <th>Hash</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var file in Model.Result.NewFiles)
+                        {
+                            <tr>
+                                <td>@file.RelativePath</td>
+                                <td><span class="status-chip status-chip-success">New</span></td>
+                                <td>@file.Version</td>
+                                <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                                <td><code>@file.HashPrefix</code></td>
+                            </tr>
+                        }
+                        @foreach (var file in Model.Result.ChangedFiles)
+                        {
+                            <tr>
+                                <td>@file.RelativePath</td>
+                                <td><span class="status-chip status-chip-warning">Changed</span></td>
+                                <td>@file.Version</td>
+                                <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                                <td><code>@file.HashPrefix</code></td>
+                            </tr>
+                        }
+                        @foreach (var file in Model.Result.DeletedFiles)
+                        {
+                            <tr>
+                                <td>@file.RelativePath</td>
+                                <td><span class="status-chip status-chip-danger">Deleted</span></td>
+                                <td>@file.Version</td>
+                                <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                                <td><code>@file.HashPrefix</code></td>
+                            </tr>
+                        }
+                        @foreach (var file in Model.Result.UnchangedFiles)
+                        {
+                            <tr>
+                                <td>@file.RelativePath</td>
+                                <td><span class="status-chip">Unchanged</span></td>
+                                <td>@file.Version</td>
+                                <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                                <td><code>@file.HashPrefix</code></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
+        if (Model.Result.DeletedDirectories.Count > 0)
+        {
+            <section class="panel">
+                <h3>Deleted directories</h3>
+                <ul class="directory-list">
+                    @foreach (var dir in Model.Result.DeletedDirectories)
+                    {
+                        <li>@dir</li>
+                    }
+                </ul>
+            </section>
+        }
+    }
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
