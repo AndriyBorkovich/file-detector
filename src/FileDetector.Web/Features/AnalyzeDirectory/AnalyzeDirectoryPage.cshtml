@@ -1,0 +1,46 @@
+@page "/"
+@model FileDetector.Web.Features.AnalyzeDirectory.AnalyzeDirectoryPageModel
+@{
+    ViewData["Title"] = "Directory change detector";
+}
+
+<partial name="_Hero" />
+
+<partial name="_AnalyzeForm" model="Model" />
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <partial name="_ValidationSummary" model="Model" />
+}
+
+@if (Model.Result is not null)
+{
+    var summaryModel = new AnalysisSummaryViewModel(
+        Model.Result,
+        Model.Result.NormalizedRootPath ?? Model.RootPath);
+
+    <partial name="_AnalysisSummary" model="summaryModel" />
+
+    if (Model.Result.Warnings.Count > 0)
+    {
+        <partial name="_Warnings" model="Model.Result.Warnings" />
+    }
+
+    if (Model.Result.IsInitialSnapshot)
+    {
+        <partial name="_TrackedFiles" model="Model.Result" />
+    }
+    else
+    {
+        <partial name="_ChangesTable" model="Model.Result" />
+
+        if (Model.Result.DeletedDirectories.Count > 0)
+        {
+            <partial name="_DeletedDirectories" model="Model.Result.DeletedDirectories" />
+        }
+    }
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

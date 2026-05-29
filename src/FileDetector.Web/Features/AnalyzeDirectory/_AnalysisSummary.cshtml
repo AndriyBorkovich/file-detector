@@ -1,0 +1,36 @@
+@model FileDetector.Web.Features.AnalyzeDirectory.AnalysisSummaryViewModel
+
+<section class="panel">
+    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+        <div>
+            <h2>Analysis Result</h2>
+            <p class="muted">Root: <strong>@Model.RootDisplay</strong></p>
+            @if (Model.Result.IsInitialSnapshot)
+            {
+                <p class="status-chip status-chip-info">Initial snapshot created</p>
+            }
+            else if (!Model.Result.HasChanges)
+            {
+                <p class="status-chip status-chip-success">No changes detected</p>
+            }
+        </div>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <span>New files</span>
+                <strong>@Model.Result.NewFiles.Count</strong>
+            </div>
+            <div class="summary-card">
+                <span>Changed files</span>
+                <strong>@Model.Result.ChangedFiles.Count</strong>
+            </div>
+            <div class="summary-card">
+                <span>Deleted files</span>
+                <strong>@Model.Result.DeletedFiles.Count</strong>
+            </div>
+            <div class="summary-card">
+                <span>Deleted directories</span>
+                <strong>@Model.Result.DeletedDirectories.Count</strong>
+            </div>
+        </div>
+    </div>
+</section>

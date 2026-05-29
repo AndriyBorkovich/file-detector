@@ -1,0 +1,35 @@
+@model FileDetector.Web.Features.AnalyzeDirectory.AnalyzeDirectoryResult
+
+<section class="panel">
+    <h3>Tracked files</h3>
+    @if (Model.TrackedFiles.Count == 0)
+    {
+        <p class="muted">No files were found to track.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Relative path</th>
+                    <th>Version</th>
+                    <th>Size</th>
+                    <th>Hash</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var file in Model.TrackedFiles)
+                {
+                    <tr>
+                        <td>@file.RelativePath</td>
+                        <td>@file.Version</td>
+                        <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                        <td><code>@file.HashPrefix</code></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

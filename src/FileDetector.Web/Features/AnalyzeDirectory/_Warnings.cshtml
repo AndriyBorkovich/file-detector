@@ -1,0 +1,11 @@
+@model IReadOnlyList<string>
+
+<section class="panel panel-warning">
+    <h3>Warnings</h3>
+    <ul>
+        @foreach (var warning in Model)
+        {
+            <li>@warning</li>
+        }
+    </ul>
+</section>

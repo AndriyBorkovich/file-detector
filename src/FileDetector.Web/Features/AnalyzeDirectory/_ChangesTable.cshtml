@@ -1,0 +1,67 @@
+@model FileDetector.Web.Features.AnalyzeDirectory.AnalyzeDirectoryResult
+
+<section class="panel">
+    <h3>Changes</h3>
+    @if (!Model.HasChanges)
+    {
+        <p class="muted">No changes detected since the last snapshot.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Relative path</th>
+                    <th>Status</th>
+                    <th>Version</th>
+                    <th>Size</th>
+                    <th>Hash</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var file in Model.NewFiles)
+                {
+                    <tr>
+                        <td>@file.RelativePath</td>
+                        <td><span class="status-chip status-chip-success">New</span></td>
+                        <td>@file.Version</td>
+                        <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                        <td><code>@file.HashPrefix</code></td>
+                    </tr>
+                }
+                @foreach (var file in Model.ChangedFiles)
+                {
+                    <tr>
+                        <td>@file.RelativePath</td>
+                        <td><span class="status-chip status-chip-warning">Changed</span></td>
+                        <td>@file.Version</td>
+                        <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                        <td><code>@file.HashPrefix</code></td>
+                    </tr>
+                }
+                @foreach (var file in Model.DeletedFiles)
+                {
+                    <tr>
+                        <td>@file.RelativePath</td>
+                        <td><span class="status-chip status-chip-danger">Deleted</span></td>
+                        <td>@file.Version</td>
+                        <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                        <td><code>@file.HashPrefix</code></td>
+                    </tr>
+                }
+                @foreach (var file in Model.UnchangedFiles)
+                {
+                    <tr>
+                        <td>@file.RelativePath</td>
+                        <td><span class="status-chip">Unchanged</span></td>
+                        <td>@file.Version</td>
+                        <td>@AnalyzeDirectoryPageModel.FormatBytes(file.SizeBytes)</td>
+                        <td><code>@file.HashPrefix</code></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

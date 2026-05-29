@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileDetector.Web/FileDetector.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FileDetector.Tests/FileDetector.Tests.csproj" />
+  </Folder>
+  <File Path="Directory.Build.props" />
+  <File Path="Directory.Packages.props" />
+</Solution>
