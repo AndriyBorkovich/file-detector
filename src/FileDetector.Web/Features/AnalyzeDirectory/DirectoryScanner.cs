@@ -1,5 +1,4 @@
 using System.Security.Cryptography;
-
 using FileDetector.Web.Shared.FileSystem;
 
 namespace FileDetector.Web.Features.AnalyzeDirectory;

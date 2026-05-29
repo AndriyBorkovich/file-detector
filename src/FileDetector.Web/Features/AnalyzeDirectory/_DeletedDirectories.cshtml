@@ -1,0 +1,11 @@
+@model IReadOnlyList<string>
+
+<section class="panel">
+    <h3>Deleted directories</h3>
+    <ul class="directory-list">
+        @foreach (var dir in Model)
+        {
+            <li>@dir</li>
+        }
+    </ul>
+</section>

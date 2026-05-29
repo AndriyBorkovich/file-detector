@@ -193,6 +193,19 @@ h3 {
   border-color: #2563eb;
 }
 
+.btn-input-align {
+  height: calc(2.375rem + 2px);
+}
+
+.validation-summary ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.validation-summary li {
+  margin-bottom: 0.35rem;
+}
+
 @media (max-width: 991px) {
   .hero {
     grid-template-columns: 1fr;

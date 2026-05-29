@@ -1,0 +1,17 @@
+@model FileDetector.Web.Features.AnalyzeDirectory.AnalyzeDirectoryPageModel
+
+<section class="panel">
+    <form method="post" class="row g-3 align-items-end">
+        <div class="col-12 col-lg-9">
+            <label class="form-label" asp-for="RootPath">Directory path</label>
+            <input class="form-control" asp-for="RootPath" placeholder="e.g. C:\Projects\MyApp or /home/me/projects" />
+            <span class="text-danger" asp-validation-for="RootPath"></span>
+        </div>
+        <div class="col-12 col-lg-3 d-grid align-self-end">
+            <button type="submit" class="btn btn-primary btn-input-align">Analyze</button>
+        </div>
+        <div class="col-12">
+            <div class="hint">Examples: <code>C:\Users\me\Documents</code> · <code>/home/me/projects</code> · <code>/Users/me/projects</code></div>
+        </div>
+    </form>
+</section>
