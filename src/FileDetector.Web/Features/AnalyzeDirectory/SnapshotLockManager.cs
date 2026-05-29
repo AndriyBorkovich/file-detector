@@ -10,10 +10,10 @@ public sealed class SnapshotLockManager
     {
         var semaphore = _locks.GetOrAdd(snapshotId, _ => new SemaphoreSlim(1, 1));
         await semaphore.WaitAsync(ct);
-        return new Releaser(snapshotId, semaphore, _locks);
+        return new Releaser(semaphore);
     }
 
-    private sealed class Releaser(string snapshotId, SemaphoreSlim semaphore, ConcurrentDictionary<string, SemaphoreSlim> locks) : IDisposable
+    private sealed class Releaser(SemaphoreSlim semaphore) : IDisposable
     {
         private bool _disposed;
 

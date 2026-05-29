@@ -1,6 +1,6 @@
 # FileDetector
 
-FileDetector is a local-only ASP.NET Core Razor Pages app that compares a directory against the previous snapshot and reports new, changed, and deleted files. Snapshots are persisted as JSON files on disk (no database, no background monitoring).
+FileDetector is a local-only ASP.NET Core Razor Pages app that compares a directory against the previous snapshot and reports new, changed, and deleted files. Snapshots are persisted as JSON files on disk.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ cd src/FileDetector.Web
 dotnet run
 ```
 
-Then open the URL shown in the console (typically https://localhost:5001 or http://localhost:5000).
+Then open the URL shown in the console
 
 ## How to use
 
@@ -70,15 +70,7 @@ Examples:
 ## Run tests
 
 ```bash
-dotnet test tests/FileDetector.Tests/FileDetector.Tests.csproj --configuration Release
-```
-
-The xUnit v3 runner uses Microsoft Testing Platform with the new `dotnet test` experience.
-
-Windows PowerShell:
-
-```powershell
-dotnet test tests/FileDetector.Tests/FileDetector.Tests.csproj --configuration Release
+dotnet test --configuration Release
 ```
 
 ## CI

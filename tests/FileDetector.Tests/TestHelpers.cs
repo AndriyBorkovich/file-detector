@@ -49,7 +49,7 @@ public static class TestHarness
 {
     public static (AnalyzeDirectoryHandler Handler, SnapshotStore Store, SnapshotStoreOptions StoreOptions) CreateHandler(
         string snapshotRoot,
-        DirectoryScanOptions? scanOptions = null)
+        DirectoryScanOptions scanOptions = null)
     {
         var storeOptions = new SnapshotStoreOptions(snapshotRoot);
         var store = new SnapshotStore(storeOptions, NullLogger<SnapshotStore>.Instance);

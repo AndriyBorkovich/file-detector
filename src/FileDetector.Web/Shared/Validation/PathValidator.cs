@@ -4,13 +4,13 @@ namespace FileDetector.Web.Shared.Validation;
 
 public sealed class PathValidationResult
 {
-    public string? NormalizedPath { get; set; }
+    public string NormalizedPath { get; set; }
     public List<string> Errors { get; init; } = new();
 }
 
 public sealed class PathValidator
 {
-    public PathValidationResult Validate(string? path)
+    public PathValidationResult Validate(string path)
     {
         var result = new PathValidationResult();
 

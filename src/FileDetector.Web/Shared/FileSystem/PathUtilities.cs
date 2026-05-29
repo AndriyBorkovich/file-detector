@@ -45,7 +45,10 @@ public static class PathUtilities
         }
 
         var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        return normalizedCandidate.StartsWith(normalizedRoot + Path.DirectorySeparatorChar, comparison);
+        var rootWithSeparator = normalizedRoot.EndsWith(Path.DirectorySeparatorChar)
+             ? normalizedRoot
+             : normalizedRoot + Path.DirectorySeparatorChar;
+         return normalizedCandidate.StartsWith(rootWithSeparator, comparison);
     }
 
     public static string SafeDisplayPath(string root, string fullPath)
